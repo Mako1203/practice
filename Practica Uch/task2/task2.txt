@@ -1,0 +1,11 @@
+2. Code Smells
+
+Основные запахи:
+| Запах               | Где                |
+| ------------------- | ------------------ |
+| God Object          | весь класс         |
+| Long Method         | create_order       |
+| Feature Envy        | доступ к inventory |
+| Primitive Obsession | promo_code строкой |
+| Shotgun Surgery     | добавление скидки  |
+| Tight Coupling      | SMTP и DB          |

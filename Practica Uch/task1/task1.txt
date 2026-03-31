@@ -1,0 +1,38 @@
+Задание 1 — God Object и SRP
+1. Анализ нарушений SOLID
+1) SRP — Single Responsibility Principle (нарушен)
+
+Класс OrderManager выполняет слишком много задач:
+
+Ответственность	Где в коде
+валидация пользователя	if user_id not in self.users
+валидация товаров	проверка inventory
+расчёт цены	total += price
+применение скидки	promo_code
+налоги	total * (1 + self.tax_rate)
+обновление склада	self.inventory[item]['stock'] -= qty
+сохранение в БД	db.execute
+отправка email	smtplib
+
+2) OCP — Open/Closed Principle (нарушен)
+If promo_code == 'SAVE10'
+elif promo_code == 'SAVE20'
+Чтобы добавить новую скидку → нужно изменять код.
+Нужно использовать Strategy Pattern.
+
+3) DIP — Dependency Inversion Principle (нарушен)
+Import smtplib
+server = smtplib.SMTP(...)
+OrderManager зависит от конкретной реализации SMTP.
+Должно быть:
+NotificationService (interface)
+
+4) ISP — Interface Segregation Principle
+OrderManager зависит от слишком большого API:
+•	DB 
+•	SMTP 
+•	inventory 
+•	users 
+Нужно разделить.
+
+5) LSP — не нарушен явно
